@@ -143,7 +143,7 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
 .morebtn{display:block;width:100%;min-height:54px;margin:16px 0 6px;border:0;border-radius:14px;background:var(--green);color:var(--on);font:700 18px system-ui;cursor:pointer}.pager span{text-align:center;font-weight:700;line-height:1.2}.pager small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .sc.on{border-color:var(--green);background:var(--green);color:var(--on)}.sc i{font-style:normal;opacity:.75;margin-left:6px;font-weight:400}
 .row.total.empty span:last-child{color:var(--mute)}
-.steps{display:flex;gap:6px;margin-bottom:12px}.steps div{flex:1;text-align:center;font-size:13px;padding:8px 4px;border-radius:12px;background:#e4efe8;color:var(--green);font-weight:700}.steps .on{background:var(--green);color:var(--on)}.box3{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:#1d2a22;color:#fff;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;z-index:30}#toast button{background:none;border:0;color:#9fe0b8;font:700 15px system-ui}.cbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);color:var(--on);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}.cbar[hidden]{display:none}#p-cart{padding-bottom:90px}#commC{margin-bottom:6px}.go2{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;background:#e4efe8;color:var(--green)}
+.steps{display:flex;gap:6px;margin-bottom:12px}.steps div{flex:1;text-align:center;font-size:13px;padding:8px 4px;border-radius:12px;background:#e4efe8;color:var(--green);font-weight:700}.steps .on{background:var(--green);color:var(--on)}.box3{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:#1d2a22;color:#fff;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;z-index:30}#toast button{background:none;border:0;color:#9fe0b8;font:700 15px system-ui}.helpbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px;background:var(--bg)}.helpbox b{display:block;margin-bottom:8px}.helpbox .hb{display:flex;gap:8px;flex-wrap:wrap}.helpbox a{flex:1;min-width:130px;text-align:center;text-decoration:none;font:700 16px system-ui;padding:13px 10px;border-radius:12px;background:#e4efe8;color:var(--green)}.helpbox small{display:block;margin-top:8px;color:var(--mute)}.cbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);color:var(--on);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}.cbar[hidden]{display:none}#p-cart{padding-bottom:90px}#commC{margin-bottom:6px}.go2{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;background:#e4efe8;color:var(--green)}
 .ct .e{font-size:24px}
 .ct{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}.ct .e{grid-row:1/3;grid-column:1}.ct>span:nth-child(2){grid-column:2;grid-row:1;min-width:0}.ct .bd{grid-column:2;grid-row:2;justify-self:start;margin:4px 0 0}.bd{margin-left:auto;font-size:12px;background:var(--gold);color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .act{font-size:12px;background:var(--green);color:var(--on);border-radius:999px;padding:2px 8px;margin-left:auto}
@@ -325,6 +325,7 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
  <div style="margin-top:6px" id="out" aria-live="polite"></div>
  <div class="note" data-t="n1"></div>
  <div class="note" data-t="n2"></div>
+ <div class="helpbox"></div>
 </section>
 </div>
 <div class="pane" id="p-order" hidden>
@@ -359,6 +360,8 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
  <span class="f" data-t="lPay"></span>
  <div class="chips" id="pay"><label><input type="radio" name="pay" value="Cash App" checked><span>Cash App</span></label><label><input type="radio" name="pay" value="Zelle"><span>Zelle</span></label><label><input type="radio" name="pay" value="Cash"><span data-t="cash"></span></label><label><input type="radio" name="pay" value="Other"><span data-t="oth"></span></label></div>
  <div class="note" data-t="payNote"></div>
+ <span class="f" id="cpL"></span>
+ <div class="chips" id="cpref"><label><input type="radio" name="cpref" value="Call" checked><span id="cp1"></span></label><label><input type="radio" name="cpref" value="Text"><span id="cp2"></span></label><label><input type="radio" name="cpref" value="Email"><span id="cp3"></span></label></div>
  <button type="button" class="lnk" id="forget" data-t="forget"></button>
  <div class="note" id="sm2" hidden></div>
  <button type="button" class="go" data-next="2"></button>
@@ -384,6 +387,7 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
  <div class="msg" id="msg" role="status" aria-live="polite"></div>
  <button class="go" id="copy" type="button" style="background:var(--bg);color:var(--ink);border:2px solid var(--line)"></button>
  <a class="go" id="wa" target="_blank" rel="noopener"></a>
+ <div class="helpbox"></div>
  <button type="button" class="go2" data-back="2"></button>
 </section></div>
 </div>
@@ -404,6 +408,8 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
 <script>
 // Add your WhatsApp number (country code + digits only, e.g. "17075550123") to show a "Send by WhatsApp" button.
 var WHATSAPP = "";
+// Business phone for the Help buttons (digits only, with country code).
+var BIZ_PHONE = "17079413279", BIZ_SHOW = "(707) 941-3279";
 var STORES=[["CVS","🏪"],["Costco","📦"],["Grocery Outlet","🏷️"],["Safeway","🏬"],["Target","🎯"],["Walgreens","💊"],["Walmart","🏢"],["WinCo","🛒"]];
 var BASE={1:35,2:40,3:45};
 var T={es:{
@@ -491,7 +497,7 @@ function payload(){
   blocks.push(b)});
  var photos=[];names.forEach(function(nm){(photoData[nm]||[]).forEach(function(d){photos.push({data:d,store:nm})})});
  var ref=checked("ref"),pay=checked("pay"),day=checked("day");
- return {name:$("name").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),address:$("addr").value.trim(),community:cv==="x"?"Other":parts[0],day:day?day.value:"Tuesday",stores:names,budget:Math.round(groc*100)/100,payment:pay?pay.value:"",authorize:$("auth").checked,addon:$("addon").checked,refund:ref?({r1:"original payment",r2:"credit",r3:"in cash",r4:"contact me"})[ref.value]:"",list:blocks.join("\n\n"),special:$("spec").value.trim(),instructions:$("inst").value.trim(),count:total,size:["Normal","Large","Extra Large"][vol],consent:$("consent").checked,photos:photos,website:$("website").value,_hasList:hasList,_needPhoto:needPhoto,_cv:cv}}
+ return {name:$("name").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),address:$("addr").value.trim(),community:cv==="x"?"Other":parts[0],day:day?day.value:"Tuesday",stores:names,budget:Math.round(groc*100)/100,payment:pay?pay.value:"",authorize:$("auth").checked,addon:$("addon").checked,refund:ref?({r1:"original payment",r2:"credit",r3:"in cash",r4:"contact me"})[ref.value]:"",list:blocks.join("\n\n"),special:$("spec").value.trim(),instructions:($("inst").value.trim()+(checked("cpref")?(($("inst").value.trim()?" | ":"")+"Contact by: "+checked("cpref").value):"")),count:total,size:["Normal","Large","Extra Large"][vol],consent:$("consent").checked,photos:photos,website:$("website").value,_hasList:hasList,_needPhoto:needPhoto,_cv:cv}}
 function check(p){var t=T[lang];
  if(!p.stores.length)return t.none;
  if(!p.name||!p.phone||!p.address||!p._cv)return t.needInfo;
@@ -557,7 +563,8 @@ function newsTxt(n,k){var es=lang==="es";return(es?n[k+"e"]:n[k+"n"])||n[k+"e"]|
 function safeUrl(u){return/^https?:\/\//i.test(u||"")?u:""}
 function renderNews(){var box=$("newsBox"),list=$("newsList"),ur=$("urgent");if(!box||!list)return;list.textContent="";var t=T[lang],urg=null;news.slice(0,5).forEach(function(n){var ti=newsTxt(n,"t"),tx=newsTxt(n,"x");if(!ti&&!tx)return;if(n.urgent&&!urg)urg=n;var d=document.createElement("div");d.className="newsc";var a=document.createElement("small");a.textContent=(n.pinned?"📌 ":"")+(n.date||"");var b=document.createElement("b");b.textContent=ti;var p=document.createElement("p");p.textContent=tx;d.appendChild(a);d.appendChild(b);d.appendChild(p);var u=safeUrl(n.link);if(u){var k=document.createElement("a");k.href=u;k.target="_blank";k.rel="noopener";k.textContent=t.ebtCardB;d.appendChild(k)}list.appendChild(d)});box.hidden=!list.children.length;if(ur){ur.textContent="";if(urg){var x=document.createElement("b");x.textContent="⚠️ "+newsTxt(urg,"t");ur.appendChild(x);var y=newsTxt(urg,"x");if(y){var z=document.createElement("span");z.textContent=" "+y;ur.appendChild(z)}ur.hidden=false}else ur.hidden=true}}
 var oStep=1;
-function setStep(n){oStep=n;[1,2,3].forEach(function(i){$("os"+i).hidden=(i!==n)});var es=es_(),L=es?["1 Entrega","2 Tus datos","3 Revisar"]:["1 Delivery","2 Your info","3 Review"];$("osteps").innerHTML=L.map(function(x,i){return '<div class="'+(n===i+1?"on":"")+'">'+(n>i+1?"✓ ":"")+x+'</div>'}).join("");q("[data-next]").forEach(function(b){b.textContent=es?"Siguiente":"Next"});q("[data-back]").forEach(function(b){b.textContent=es?"Atrás":"Back"});window.scrollTo(0,0)}
+function renderHelp(){var es=es_(),h='<b>'+(es?'¿Necesitas ayuda?':'Need help?')+'</b><div class="hb"><a href="tel:+'+BIZ_PHONE+'">📞 '+(es?'Llamar':'Call')+'</a><a href="sms:+'+BIZ_PHONE+'">💬 '+(es?'Mandar texto':'Send text')+'</a></div><small>'+BIZ_SHOW+'</small>';q(".helpbox").forEach(function(e){e.innerHTML=h});$("cpL").textContent=es?"¿Cómo prefieres que te contactemos?":"How do you prefer we contact you?";$("cp1").textContent=es?"Llamada":"Call";$("cp2").textContent=es?"Texto":"Text";$("cp3").textContent=es?"Correo":"Email"}
+function setStep(n){renderHelp();oStep=n;[1,2,3].forEach(function(i){$("os"+i).hidden=(i!==n)});var es=es_(),L=es?["1 Entrega","2 Tus datos","3 Revisar"]:["1 Delivery","2 Your info","3 Review"];$("osteps").innerHTML=L.map(function(x,i){return '<div class="'+(n===i+1?"on":"")+'">'+(n>i+1?"✓ ":"")+x+'</div>'}).join("");q("[data-next]").forEach(function(b){b.textContent=es?"Siguiente":"Next"});q("[data-back]").forEach(function(b){b.textContent=es?"Atrás":"Back"});window.scrollTo(0,0)}
 function nextStep(from){var es=es_(),msg="";
  if(from===1){if($("cbar").hidden)msg=es?"Tu carrito está vacío. Agrega productos primero.":"Your cart is empty. Add products first.";else if(!$("comm").value)msg=es?"Falta elegir tu comunidad en el carrito.":"Please choose your community in the cart."}
  if(from===2){if(!$("name").value.trim()||!$("phone").value.trim()||!$("addr").value.trim())msg=es?"Escribe tu nombre, teléfono y dirección.":"Please enter your name, phone and address."}
