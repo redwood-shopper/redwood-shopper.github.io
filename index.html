@@ -143,6 +143,7 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
 .morebtn{display:block;width:100%;min-height:54px;margin:16px 0 6px;border:0;border-radius:14px;background:var(--green);color:var(--on);font:700 18px system-ui;cursor:pointer}.pager span{text-align:center;font-weight:700;line-height:1.2}.pager small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .sc.on{border-color:var(--green);background:var(--green);color:var(--on)}.sc i{font-style:normal;opacity:.75;margin-left:6px;font-weight:400}
 .row.total.empty span:last-child{color:var(--mute)}
+.cbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);color:var(--on);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}.cbar[hidden]{display:none}#p-cart{padding-bottom:90px}#commC{margin-bottom:6px}.go2{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;background:#e4efe8;color:var(--green)}
 .ct .e{font-size:24px}
 .ct{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}.ct .e{grid-row:1/3;grid-column:1}.ct>span:nth-child(2){grid-column:2;grid-row:1;min-width:0}.ct .bd{grid-column:2;grid-row:2;justify-self:start;margin:4px 0 0}.bd{margin-left:auto;font-size:12px;background:var(--gold);color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .act{font-size:12px;background:var(--green);color:var(--on);border-radius:999px;padding:2px 8px;margin-left:auto}
@@ -314,12 +315,14 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
  <div class="warn" data-t="iqo"></div></section>
 </div>
 <div class="pane" id="p-cart" hidden>
+ <div id="cbar" class="cbar" hidden></div>
  <section><h2 data-t="hCart"></h2><div id="lists"></div><div id="specBox" hidden><label class="f" for="spec" data-t="lSpec"></label><textarea id="spec" style="min-height:80px"></textarea></div></section>
- <section>
- <h2 data-t="h3"></h2>
- <label class="f" for="vol" data-t="lVol"></label>
- <select id="vol"><option value="0" data-t="v0"></option><option value="1" data-t="v1"></option><option value="2" data-t="v2"></option></select>
- <div style="margin-top:12px" id="out" aria-live="polite"></div>
+ <section id="costSec">
+ <label class="f" for="commC" id="commCl"></label>
+ <select id="commC"></select>
+ <input type="hidden" id="vol" value="0">
+ <h2 data-t="h3" style="margin-top:14px"></h2>
+ <div style="margin-top:6px" id="out" aria-live="polite"></div>
  <div class="note" data-t="n1"></div>
  <div class="note" data-t="n2"></div>
 </section>
@@ -610,7 +613,7 @@ function sgUpdate(ta){var n=ta.dataset.s,box=ta.nextElementSibling;if(!box||box.
 function sgAdd(b){var x=b.dataset.sga.split("|"),n=b.dataset.sgs,i=+x[0],qty=+x[1],li=+x[2],ls=(lists[n]||"").split("\n");if(ls[li]!==undefined)ls.splice(li,1);lists[n]=ls.join("\n");var o=cart[n]=cart[n]||{};o[i]=(o[i]||0)+qty;sel[n]=true;renderCats();renderLists();calc();var ta=q("#lists textarea").filter(function(a){return a.dataset.s===n})[0];if(ta){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}sgUpdate(ta)}}
 function renderLists(){
  var t=T[lang];
- if(!selNames(sel).length){$("lists").innerHTML='<p>'+t.cartEmpty+'</p><button type="button" class="go" id="goShop">'+t.goShop+'</button>';$("goShop").addEventListener("click",function(){showTab("shop")});return}
+ if(!selNames(sel).length){$("lists").innerHTML='<p>'+t.cartEmpty+'</p><button type="button" class="go" id="goShop">'+t.goShop+'</button><button type="button" class="go2" id="goPh">📷 '+t.upBtn+'</button>';$("goShop").addEventListener("click",function(){showTab("shop")});$("goPh").addEventListener("click",function(){showTab("shop");window.openList()});return}
  $("lists").innerHTML=STORES.filter(function(s){return sel[s[0]]}).map(function(s,k){var n=s[0],es=lang==="es",np=(photoData[n]||[]).length,typed=String(lists[n]||"").trim();
   return '<div class="store"><header class="sh"><span class="num">'+(k+1)+'</span><h3>'+s[1]+' '+n+'</h3><small id="c-'+k+'"></small><button type="button" class="rmb" data-rm="'+esc(n)+'">✕ '+t.rmStore+'</button></header>'+
   cartHtml(n)+
@@ -652,7 +655,7 @@ function calc(){
  names.forEach(function(nm,k){var c=count(lists[nm])+cq(nm);total+=c;groc+=gv(nm)});
  STORES.filter(function(s){return sel[s[0]]}).forEach(function(s,k){var el=$("c-"+k),nm=s[0],c=count(lists[nm])+cq(nm),np=(photoData[nm]||[]).length;if(el)el.textContent=(c?c+" "+t.items:"")+(np?(c?" · ":"")+"📷 "+np:"")});
  var cv=$("comm").value,parts=cv.split("|"),zone=(cv===""||cv==="x")?null:+parts[1],commName=cv==="x"?t.otherC:parts[0]||"-";
- var base=zone?BASE[zone]:null,vol=+$("vol").value,xl=vol===2,large=(!xl&&(total>30||vol===1))?15:0;
+ $("vol").value=total>60?"2":total>30?"1":"0";var base=zone?BASE[zone]:null,xl=total>60,large=(!xl&&total>30)?15:0;
  var svc=(base===null||xl||n===0)?null:base+storeFee+large;
  var tot=n===0?t.none:(svc===null?(base===null?t.confirm:t.quote):money(groc+svc));
  var r;
@@ -661,8 +664,9 @@ function calc(){
  '<div class="row"><span>'+t.stores+' ('+n+')</span><span>'+money(storeFee)+'</span></div>'+
  '<div class="row"><span>'+t.large+' ('+total+' '+t.items+')</span><span>'+(xl?t.quote:money(large))+'</span></div>'+
  '<div class="row total"><span>'+t.total+'</span><span>'+tot+'</span></div>';
- if(xl)r+='<div class="note">'+t.xl+'</div>'; else if(base===null)r+='<div class="note">'+t.cz+'</div>';r+='<div class="note">'+t.estNote+'</div>';
- if(n===0){r='<div class="row total empty"><span>'+t.total+'</span><span>—</span></div><div class="note">'+t.emptyN+'</div>';tot="—"}
+ if(xl)r+='<div class="note">'+(es_()?'Tu pedido tiene '+total+' productos (más de 60). ':'Your order has '+total+' items (over 60). ')+t.xl+'</div>'; else if(base===null)r+='<div class="note">'+t.cz+'</div>';if(large)r+='<div class="note">'+(es_()?'Tu pedido tiene '+total+' productos (más de 30): se agrega el cargo de pedido grande de $15.':'Your order has '+total+' items (over 30): a $15 large-order fee is added.')+'</div>';r+='<div class="note">'+t.estNote+'</div>';
+ if(n===0){r='';tot="—"}
+ var cs=$("costSec"),cb=$("cbar");cs.hidden=(n===0);$("commCl").textContent=es_()?'¿A dónde lo llevamos?':'Where do we deliver?';var cc=$("commC"),co=$("comm");if(!cc.options.length){cc.innerHTML=co.innerHTML}Array.prototype.forEach.call(cc.options,function(o,i){if(co.options[i])o.textContent=co.options[i].textContent});cc.value=co.value;cb.hidden=(n===0);cb.innerHTML='<span>'+total+' '+t.items+' · '+n+' '+(es_()?(n>1?'tiendas':'tienda'):(n>1?'stores':'store'))+'</span><span>'+(svc===null?(es_()?'Total: por confirmar':'Total: to confirm'):t.total+' '+tot)+'</span>';
  curTot=tot;$("out").innerHTML=r;var bd=$("badge"),all=0;names.forEach(function(nm){all+=count(lists[nm])+cq(nm)+((photoData[nm]||[]).length?1:0)});bd.textContent=all;bd.hidden=!all;
  var L=["REDWOOD SHOPPER","",S.n+": "+($("name").value||"-"),S.p+": "+($("phone").value||"-"),S.a+": "+($("addr").value||"-"),S.c+": "+commName+(zone?" (Zone "+zone+")":""),S.d+": "+label(checked("day")),S.pay+": "+label(checked("pay")),
   $("auth").checked?S.auth:S.noauth,S.ref+": "+label(checked("ref"))];
@@ -677,7 +681,7 @@ function calc(){
 }
 function es_(){return lang==="es"}
 $("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";text();renderNews();renderTiles();renderCats();renderLists();renderHist();calc()});
-["comm","vol","name","phone","addr","inst","spec","auth"].forEach(function(i){$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
+$("commC").addEventListener("change",function(){$("comm").value=this.value;calc()});["comm","vol","name","phone","addr","inst","spec","auth"].forEach(function(i){$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
 q('input[type="radio"]').forEach(function(r){r.addEventListener("change",calc)});
 $("copy").addEventListener("click",function(){var b=$("copy"),x=$("sum").value;
  function ok(){saveLast();b.textContent=T[lang].copied;setTimeout(function(){b.textContent=T[lang].copy},1500)}
