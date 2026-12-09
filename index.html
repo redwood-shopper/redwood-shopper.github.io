@@ -143,7 +143,7 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
 .morebtn{display:block;width:100%;min-height:54px;margin:16px 0 6px;border:0;border-radius:14px;background:var(--green);color:var(--on);font:700 18px system-ui;cursor:pointer}.pager span{text-align:center;font-weight:700;line-height:1.2}.pager small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .sc.on{border-color:var(--green);background:var(--green);color:var(--on)}.sc i{font-style:normal;opacity:.75;margin-left:6px;font-weight:400}
 .row.total.empty span:last-child{color:var(--mute)}
-.cbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);color:var(--on);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}.cbar[hidden]{display:none}#p-cart{padding-bottom:90px}#commC{margin-bottom:6px}.go2{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;background:#e4efe8;color:var(--green)}
+.steps{display:flex;gap:6px;margin-bottom:12px}.steps div{flex:1;text-align:center;font-size:13px;padding:8px 4px;border-radius:12px;background:#e4efe8;color:var(--green);font-weight:700}.steps .on{background:var(--green);color:var(--on)}.box3{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:#1d2a22;color:#fff;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;z-index:30}#toast button{background:none;border:0;color:#9fe0b8;font:700 15px system-ui}.cbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);color:var(--on);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:12px}.cbar[hidden]{display:none}#p-cart{padding-bottom:90px}#commC{margin-bottom:6px}.go2{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:14px;font:700 16px system-ui;background:#e4efe8;color:var(--green)}
 .ct .e{font-size:24px}
 .ct{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}.ct .e{grid-row:1/3;grid-column:1}.ct>span:nth-child(2){grid-column:2;grid-row:1;min-width:0}.ct .bd{grid-column:2;grid-row:2;justify-self:start;margin:4px 0 0}.bd{margin-left:auto;font-size:12px;background:var(--gold);color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .act{font-size:12px;background:var(--green);color:var(--on);border-radius:999px;padding:2px 8px;margin-left:auto}
@@ -329,20 +329,26 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
 </div>
 <div class="pane" id="p-order" hidden>
  <div class="note okn" id="addNote" data-t="addOn" hidden></div>
- <section>
+ <div id="osteps" class="steps"></div>
+ <div id="os1"><section>
  <h2 data-t="h1"></h2>
+ <div id="commShow"></div>
+ <div id="commWrap" hidden>
  <label class="f" for="comm" data-t="lComm"></label>
  <select id="comm"><option value="" data-t="pick"></option>
   <option value="Benbow|1">Benbow</option><option value="Briceland|2">Briceland</option><option value="Garberville|1">Garberville</option><option value="Miranda|1">Miranda</option><option value="Myers Flat|1">Myers Flat</option>
   <option value="Phillipsville|1">Phillipsville</option><option value="Piercy|2">Piercy</option><option value="Redway|1">Redway</option><option value="Salmon Creek|2">Salmon Creek</option>
   <option value="Shelter Cove|3">Shelter Cove</option><option value="Weott|1">Weott</option><option value="Whitethorn|3">Whitethorn</option>
   <option value="x" data-t="otherC"></option></select>
+ </div>
  <span class="f" data-t="lDay"></span>
  <div class="chips" id="day"><label><input type="radio" name="day" value="Tuesday" checked><span data-t="tue"></span></label><label><input type="radio" name="day" value="Friday"><span data-t="fri"></span></label></div>
  <div class="note" data-t="cutoff"></div>
  <div class="note" id="eta" aria-live="polite"></div>
-</section>
- <section>
+ <div class="note" id="sm1" hidden></div>
+ <button type="button" class="go" data-next="1"></button>
+</section></div>
+ <div id="os2" hidden><section>
  <h2 data-t="h4"></h2>
  <small class="h" data-t="saveNote"></small>
  <label class="f" for="name" data-t="lName"></label><input type="text" id="name" autocomplete="name">
@@ -353,18 +359,23 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
  <span class="f" data-t="lPay"></span>
  <div class="chips" id="pay"><label><input type="radio" name="pay" value="Cash App" checked><span>Cash App</span></label><label><input type="radio" name="pay" value="Zelle"><span>Zelle</span></label><label><input type="radio" name="pay" value="Cash"><span data-t="cash"></span></label><label><input type="radio" name="pay" value="Other"><span data-t="oth"></span></label></div>
  <div class="note" data-t="payNote"></div>
- <label class="chk"><input type="checkbox" id="auth"><span data-t="auth"></span></label>
- <span class="f" data-t="lRef"></span>
- <label class="opt"><input type="radio" name="ref" value="r1" checked><span data-t="r1"></span></label>
- <label class="opt"><input type="radio" name="ref" value="r2"><span data-t="r2"></span></label>
- <label class="opt"><input type="radio" name="ref" value="r3"><span data-t="r3"></span></label>
- <label class="opt"><input type="radio" name="ref" value="r4"><span data-t="r4"></span></label>
  <button type="button" class="lnk" id="forget" data-t="forget"></button>
-</section>
- <section>
+ <div class="note" id="sm2" hidden></div>
+ <button type="button" class="go" data-next="2"></button>
+ <button type="button" class="go2" data-back="1"></button>
+</section></div>
+ <div id="os3" hidden>
+<section>
  <h2 data-t="h5"></h2>
  <small class="h" data-t="sumHelp"></small>
  <div id="rev"></div><textarea id="sum" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0"></textarea>
+ <div class="box3">
+ <b class="f" style="margin-top:0" data-t="lRef"></b>
+ <label class="opt"><input type="radio" name="ref" value="r1" checked><span data-t="r1"></span></label>
+ <label class="opt"><input type="radio" name="ref" value="r2"><span data-t="r2"></span></label>
+ <label class="opt"><input type="radio" name="ref" value="r4"><span data-t="r4"></span></label>
+ <label class="chk"><input type="checkbox" id="auth"><span data-t="auth"></span></label>
+ </div>
  <div id="sendBox">
   <label class="chk"><input type="checkbox" id="consent"><span data-t="consent"></span></label>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
@@ -373,7 +384,8 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
  <div class="msg" id="msg" role="status" aria-live="polite"></div>
  <button class="go" id="copy" type="button" style="background:var(--bg);color:var(--ink);border:2px solid var(--line)"></button>
  <a class="go" id="wa" target="_blank" rel="noopener"></a>
-</section>
+ <button type="button" class="go2" data-back="2"></button>
+</section></div>
 </div>
 <div class="pane" id="p-orders" hidden>
  <section><h2 data-t="hOrders"></h2><div id="okBanner" class="msg" role="status"></div>
@@ -384,8 +396,8 @@ button.tile,button.ct{font:inherit;color:var(--ink);text-align:left;width:100%}
 <nav id="nav" aria-label="Main">
  <button type="button" data-tab="shop"><span class="ic" aria-hidden="true">🏪</span><span data-t="tShop"></span></button>
  <button type="button" data-tab="cart"><span class="ic" aria-hidden="true">🛒</span><span data-t="tCart"></span><i id="badge" hidden></i></button>
- <button type="button" data-tab="order"><span class="ic" aria-hidden="true">📝</span><span data-t="tOrder"></span></button>
- <button type="button" data-tab="orders"><span class="ic" aria-hidden="true">📦</span><span data-t="tOrders"></span></button>
+ <button type="button" data-tab="order"><span class="ic" aria-hidden="true">🚚</span><span data-t="tOrder"></span></button>
+ <button type="button" data-tab="orders"><span class="ic" aria-hidden="true">🧾</span><span data-t="tOrders"></span></button>
  <button type="button" data-tab="comm"><span class="ic" aria-hidden="true">🤝</span><span data-t="tComm"></span></button>
 </nav>
 
@@ -395,7 +407,7 @@ var WHATSAPP = "";
 var STORES=[["CVS","🏪"],["Costco","📦"],["Grocery Outlet","🏷️"],["Safeway","🏬"],["Target","🎯"],["Walgreens","💊"],["Walmart","🏢"],["WinCo","🛒"]];
 var BASE={1:35,2:40,3:45};
 var T={es:{
-tShop:"Tienda",tCart:"Carrito",tOrder:"Pedido",tOrders:"Mis pedidos",tComm:"Comunidad",banT:"¿Tienes una lista?",orPick:"o escoge los productos tú mismo",banS:"Toma una foto de tu lista y nosotros hacemos las compras.",upBtn:"Subir foto de mi lista",photoHint:"👇 Paso 1: toca la tienda de tu lista. Después podrás tomar la foto.",photoMore:"¿Tienes otra lista de otra tienda? Vuelve a Tienda, elige esa tienda y sube su foto.",hS1:"1. Elige tus tiendas",hS1h:"Puedes elegir más de una. Toca una tienda para agregarla; toca otra para ver sus productos. Tus tiendas elegidas quedan marcadas con ✓.",tView:"Viendo",tChosen:"✓ Elegida",storeN:"Tienda",hS2:"2. Explora las categorías",selHint:"Elige una tienda arriba para empezar. Cada tienda tiene su propia lista de compras.",hCart:"Tu carrito",cartEmpty:"Tu carrito está vacío. Elige una tienda en Tienda y agrega productos o escribe tu lista.",goShop:"Ir a Tienda",rmStore:"Quitar tienda",noItemsCat:"Aún no hay productos",freeQ:"¿No lo encuentras? Escribe lo que quieres",freeAdd:"Agregar a mi lista",freeOk:"Agregado a tu lista de ",hOrders:"Mis pedidos",noOrders:"Todavía no has enviado pedidos desde este teléfono.",ordersNote:"Confirmamos cada pedido por teléfono o mensaje antes de comprar. Este historial se guarda solo en este teléfono.",prodH:"Productos",tag:"Compras a domicilio en Garberville y el sur del condado de Humboldt.",h1:"Entrega",lEmail:"Correo electrónico (opcional)",lComm:"Comunidad de entrega",pick:"Elige tu comunidad",otherC:"Otra comunidad (confirmaremos la zona)",lDay:"Día de entrega",tue:"Martes",fri:"Viernes",
+tShop:"Tienda",tCart:"Carrito",tOrder:"Entrega",tOrders:"Mis compras",tComm:"Comunidad",banT:"¿Tienes una lista?",orPick:"o escoge los productos tú mismo",banS:"Toma una foto de tu lista y nosotros hacemos las compras.",upBtn:"Subir foto de mi lista",photoHint:"👇 Paso 1: toca la tienda de tu lista. Después podrás tomar la foto.",photoMore:"¿Tienes otra lista de otra tienda? Vuelve a Tienda, elige esa tienda y sube su foto.",hS1:"1. Elige tus tiendas",hS1h:"Puedes elegir más de una. Toca una tienda para agregarla; toca otra para ver sus productos. Tus tiendas elegidas quedan marcadas con ✓.",tView:"Viendo",tChosen:"✓ Elegida",storeN:"Tienda",hS2:"2. Explora las categorías",selHint:"Elige una tienda arriba para empezar. Cada tienda tiene su propia lista de compras.",hCart:"Tu carrito",cartEmpty:"Tu carrito está vacío. Elige una tienda en Tienda y agrega productos o escribe tu lista.",goShop:"Ir a Tienda",rmStore:"Quitar tienda",noItemsCat:"Aún no hay productos",freeQ:"¿No lo encuentras? Escribe lo que quieres",freeAdd:"Agregar a mi lista",freeOk:"Agregado a tu lista de ",hOrders:"Mis compras",noOrders:"Todavía no has enviado pedidos desde este teléfono.",ordersNote:"Confirmamos cada pedido por teléfono o mensaje antes de comprar. Este historial se guarda solo en este teléfono.",prodH:"Productos",tag:"Compras a domicilio en Garberville y el sur del condado de Humboldt.",h1:"Entrega",lEmail:"Correo electrónico (opcional)",lComm:"Comunidad de entrega",pick:"Elige tu comunidad",otherC:"Otra comunidad (confirmaremos la zona)",lDay:"Día de entrega",tue:"Martes",fri:"Viernes",
 cutoff:"Entregamos martes y viernes. Pide antes de las 6 PM de la noche anterior.",h2:"2. Tiendas y lista de compras",storeHelp:"Toca cada tienda donde quieres que compremos y escribe tu lista, un artículo por línea. Todo se junta en un solo pedido.",
 h3:"Costo estimado",lVol:"Tamaño total del pedido",v0:"Normal",v1:"Grande (Large)",v2:"Extra grande (Extra Large)",
 n1:"Cualquier cargo adicional se te comunicará y deberás aprobarlo antes de que compremos.",
@@ -409,7 +421,7 @@ groc:"Productos elegidos (estimado)",estNote:"El estimado solo incluye productos
 xl:"Un pedido Extra grande necesita cotización especial. Te escribiremos con el precio antes de comprar.",cz:"Confirmaremos tu zona y el costo de entrega antes de comprar.",
 none:"Agrega al menos un producto o lista",emptyN:"Aún no hay productos. Elige productos en Tienda, escribe tu lista o sube una foto de tu lista para ver tu total.",allSub:"Todos",lang:"English",S:{n:"Nombre",p:"Teléfono",a:"Dirección",c:"Comunidad",d:"Día",pay:"Pago",auth:"Autoriza hasta $20 extra solo para productos",noauth:"No autoriza extra sin contactarlo",ref:"Si falta algo",inst:"Entrega",spec:"Especial",list:"LISTA DE COMPRAS",fees:"COSTO ESTIMADO"}},
 en:{
-tShop:"Shop",tCart:"Cart",tOrder:"Order",tOrders:"My Orders",tComm:"Community",banT:"Have a list?",orPick:"or pick products yourself",banS:"Take a photo of your list and we do the shopping.",upBtn:"Upload my list photo",photoHint:"👇 Step 1: tap the store your list is for. Then you can take the photo.",photoMore:"Have another list for another store? Go back to Shop, choose that store and upload its photo.",hS1:"1. Choose your stores",hS1h:"You can choose more than one. Tap a store to add it; tap another to see its products. Chosen stores stay marked with ✓.",tView:"Viewing",tChosen:"✓ Chosen",storeN:"Store",hS2:"2. Browse categories",selHint:"Select a store above to start browsing. Each store has its own shopping list.",hCart:"Your cart",cartEmpty:"Your cart is empty. Choose a store in Shop, then add products or write your list.",goShop:"Go to Shop",rmStore:"Remove store",noItemsCat:"No products yet",freeQ:"Can't find it? Type what you want",freeAdd:"Add to my list",freeOk:"Added to your list for ",hOrders:"My orders",noOrders:"No orders sent from this phone yet.",ordersNote:"We confirm each order by phone or text before shopping. This history is saved only on this phone.",prodH:"Products",tag:"Grocery delivery in Garberville and Southern Humboldt County.",h1:"Delivery",lEmail:"Email (optional)",lComm:"Delivery community",pick:"Choose your community",otherC:"Other community (we will confirm the zone)",lDay:"Delivery day",tue:"Tuesday",fri:"Friday",
+tShop:"Shop",tCart:"Cart",tOrder:"Delivery",tOrders:"My Purchases",tComm:"Community",banT:"Have a list?",orPick:"or pick products yourself",banS:"Take a photo of your list and we do the shopping.",upBtn:"Upload my list photo",photoHint:"👇 Step 1: tap the store your list is for. Then you can take the photo.",photoMore:"Have another list for another store? Go back to Shop, choose that store and upload its photo.",hS1:"1. Choose your stores",hS1h:"You can choose more than one. Tap a store to add it; tap another to see its products. Chosen stores stay marked with ✓.",tView:"Viewing",tChosen:"✓ Chosen",storeN:"Store",hS2:"2. Browse categories",selHint:"Select a store above to start browsing. Each store has its own shopping list.",hCart:"Your cart",cartEmpty:"Your cart is empty. Choose a store in Shop, then add products or write your list.",goShop:"Go to Shop",rmStore:"Remove store",noItemsCat:"No products yet",freeQ:"Can't find it? Type what you want",freeAdd:"Add to my list",freeOk:"Added to your list for ",hOrders:"My purchases",noOrders:"No orders sent from this phone yet.",ordersNote:"We confirm each order by phone or text before shopping. This history is saved only on this phone.",prodH:"Products",tag:"Grocery delivery in Garberville and Southern Humboldt County.",h1:"Delivery",lEmail:"Email (optional)",lComm:"Delivery community",pick:"Choose your community",otherC:"Other community (we will confirm the zone)",lDay:"Delivery day",tue:"Tuesday",fri:"Friday",
 cutoff:"We deliver Tuesday and Friday. Order by 6 PM the evening before.",h2:"2. Stores and shopping list",storeHelp:"Tap each store you want us to shop at and write your list, one item per line. Everything is combined into one order.",
 h3:"Estimated cost",lVol:"Total order size",v0:"Normal",v1:"Large",v2:"Extra Large",
 n1:"Any extra charge will be shared with you and needs your approval before we shop.",
@@ -544,8 +556,15 @@ function loadNews(){var c=lsGet(NEWS_KEY);if(c&&c.items){news=c.items;renderNews
 function newsTxt(n,k){var es=lang==="es";return(es?n[k+"e"]:n[k+"n"])||n[k+"e"]||n[k+"n"]||""}
 function safeUrl(u){return/^https?:\/\//i.test(u||"")?u:""}
 function renderNews(){var box=$("newsBox"),list=$("newsList"),ur=$("urgent");if(!box||!list)return;list.textContent="";var t=T[lang],urg=null;news.slice(0,5).forEach(function(n){var ti=newsTxt(n,"t"),tx=newsTxt(n,"x");if(!ti&&!tx)return;if(n.urgent&&!urg)urg=n;var d=document.createElement("div");d.className="newsc";var a=document.createElement("small");a.textContent=(n.pinned?"📌 ":"")+(n.date||"");var b=document.createElement("b");b.textContent=ti;var p=document.createElement("p");p.textContent=tx;d.appendChild(a);d.appendChild(b);d.appendChild(p);var u=safeUrl(n.link);if(u){var k=document.createElement("a");k.href=u;k.target="_blank";k.rel="noopener";k.textContent=t.ebtCardB;d.appendChild(k)}list.appendChild(d)});box.hidden=!list.children.length;if(ur){ur.textContent="";if(urg){var x=document.createElement("b");x.textContent="⚠️ "+newsTxt(urg,"t");ur.appendChild(x);var y=newsTxt(urg,"x");if(y){var z=document.createElement("span");z.textContent=" "+y;ur.appendChild(z)}ur.hidden=false}else ur.hidden=true}}
-function showTab(id){["shop","cart","order","orders","comm","story","ebt","ihss","give"].forEach(function(k){$("p-"+k).hidden=(k!==id)});q("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===((id==="story"||id==="ebt"||id==="ihss"||id==="give")?"comm":id))});window.scrollTo(0,0)}
-function chg(n,i,d){var o=cart[n]=cart[n]||{};o[i]=Math.max(0,(o[i]||0)+d);sel[n]=true;renderCats();renderLists();calc()}
+var oStep=1;
+function setStep(n){oStep=n;[1,2,3].forEach(function(i){$("os"+i).hidden=(i!==n)});var es=es_(),L=es?["1 Entrega","2 Tus datos","3 Revisar"]:["1 Delivery","2 Your info","3 Review"];$("osteps").innerHTML=L.map(function(x,i){return '<div class="'+(n===i+1?"on":"")+'">'+(n>i+1?"✓ ":"")+x+'</div>'}).join("");q("[data-next]").forEach(function(b){b.textContent=es?"Siguiente":"Next"});q("[data-back]").forEach(function(b){b.textContent=es?"Atrás":"Back"});window.scrollTo(0,0)}
+function nextStep(from){var es=es_(),msg="";
+ if(from===1){if($("cbar").hidden)msg=es?"Tu carrito está vacío. Agrega productos primero.":"Your cart is empty. Add products first.";else if(!$("comm").value)msg=es?"Falta elegir tu comunidad en el carrito.":"Please choose your community in the cart."}
+ if(from===2){if(!$("name").value.trim()||!$("phone").value.trim()||!$("addr").value.trim())msg=es?"Escribe tu nombre, teléfono y dirección.":"Please enter your name, phone and address."}
+ var m=$("sm"+from);if(msg){m.textContent=msg;m.hidden=false;if(from===1&&!$("cbar").hidden)showTab("cart");return}m.hidden=true;setStep(from+1)}
+function showTab(id){if(id==="order")setStep(1);["shop","cart","order","orders","comm","story","ebt","ihss","give"].forEach(function(k){$("p-"+k).hidden=(k!==id)});q("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===((id==="story"||id==="ebt"||id==="ihss"||id==="give")?"comm":id))});window.scrollTo(0,0)}
+var toastT;function toast(msg,undo){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.innerHTML="<span></span><button type=\"button\">"+(es_()?"Deshacer":"Undo")+"</button>";e.firstChild.textContent=msg;e.hidden=false;e.lastChild.onclick=function(){undo();e.hidden=true};clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},6000)}
+function chg(n,i,d){var o=cart[n]=cart[n]||{};var before=o[i]||0;o[i]=Math.max(0,before+d);if(before===1&&o[i]===0){var it=CAT[i];toast((es_()?"Quitaste: ":"Removed: ")+dispName(es_()?it[2]:it[3]),function(){o[i]=1;sel[n]=true;renderCats();renderLists();calc()})}sel[n]=true;renderCats();renderLists();calc()}
 function renderTiles(){var t=T[lang];
  $("tiles").innerHTML=STORES.map(function(s){var on=active===s[0],b=!!sel[s[0]]&&!on;return '<button type="button" class="tile'+(on?" on":"")+(b?" sel":"")+'" data-st="'+esc(s[0])+'"><span class="e" aria-hidden="true">'+s[1]+'</span><b>'+esc(s[0])+'</b>'+(on?'<span class="act">'+(sel[s[0]]?"✓ ":"")+t.tView+'</span>':(b?'<span class="bd">'+t.tChosen+'</span>':''))+(sel[s[0]]?'<span class="tx" role="button" tabindex="0" aria-label="'+esc(t.rmStore)+'" data-rm="'+esc(s[0])+'">✕</span>':'')+'</button>'}).join("");
  q("#tiles button").forEach(function(b){b.addEventListener("click",function(){pickStore(b.dataset.st)})});q("#tiles .tx").forEach(function(x){function go(e){e.stopPropagation();e.preventDefault();removeStore(x.dataset.rm)}x.addEventListener("click",go);x.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")go(e)})})}
@@ -594,10 +613,10 @@ function renderCats(){var t=T[lang],li=lang==="es"?0:1;
  q("#prods [data-pg]").forEach(function(b){b.addEventListener("click",function(){var y=window.pageYOffset;pg+=+b.dataset.pg;renderCats();window.scrollTo(0,y)})});
  $("freeAdd").addEventListener("click",function(){var v=$("free").value.trim();if(!v)return;modes[active]="text";lists[active]=(lists[active]?lists[active].replace(/\n+$/,"")+"\n":"")+v;sel[active]=true;$("free").value="";renderTiles();renderLists();calc();var m=$("freeMsg");m.textContent=t.freeOk+active;m.className="msg ok"})}
 function cartHtml(n){var o=cart[n]||{},ks=Object.keys(o).filter(function(k){return o[k]>0});if(!ks.length)return "";
- return ks.map(function(k){var it=CAT[k],fo=fotoOf(n,it),hasF=fo&&okFile(fo.f);return '<div class="row'+(hasF?' hasimg':'')+'">'+(hasF?'<img class="pth" alt="" data-pi="'+k+'" data-ps="'+esc(n)+'" src="'+esc((FOTOS[n]||{}).__d+fo.f)+'">':'')+'<span>'+esc(dispName(lang==="es"?it[2]:it[3]))+'<small style="display:block;color:var(--mute);font-size:13px">'+money(it[6])+' '+esc((lang==="es"?it[4]:it[5])||"")+(o[k]>1?' · '+money(it[6]*o[k]):'')+'</small></span><span class="stp"><button type="button" data-st="'+esc(n)+'" data-a="'+k+'|-1" aria-label="-">−</button><b>'+o[k]+'</b><button type="button" data-st="'+esc(n)+'" data-a="'+k+'|1" aria-label="+">+</button></span></div>'}).join("")}
+ return ks.map(function(k){var it=CAT[k],fo=fotoOf(n,it),hasF=fo&&okFile(fo.f);return '<div class="row'+(hasF?' hasimg':'')+'">'+(hasF?'<img class="pth" alt="" data-pi="'+k+'" data-ps="'+esc(n)+'" src="'+esc((FOTOS[n]||{}).__d+fo.f)+'">':'')+'<span>'+esc(dispName(lang==="es"?it[2]:it[3]))+'<small style="display:block;color:var(--mute);font-size:13px">'+money(it[6])+' '+esc((lang==="es"?it[4]:it[5])||"")+(o[k]>1?' · '+money(it[6]*o[k]):'')+'</small></span><span class="stp"><button type="button" data-st="'+esc(n)+'" data-a="'+k+'|-1" aria-label="-">'+(o[k]===1?"🗑":"−")+'</button><b>'+o[k]+'</b><button type="button" data-st="'+esc(n)+'" data-a="'+k+'|1" aria-label="+">+</button></span></div>'}).join("")}
 function histGet(){return lsGet(HIST_KEY)||[]}
 function pushHist(p){var a=histGet();a.unshift({when:Date.now(),stores:p.stores,count:p.count,est:curTot,day:p.day,list:p.list});lsSet(HIST_KEY,a.slice(0,8))}
-function renderHist(){var t=T[lang],a=histGet();$("hist").innerHTML=a.length?a.map(function(o){return '<div class="hc"><b>'+esc(new Date(o.when).toLocaleString(lang==="es"?"es-US":"en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+'</b> · '+esc((o.stores||[]).join(", "))+'<br><small class="h">'+o.count+' '+t.items+' · '+esc(o.day||"")+' · '+esc(o.est||"")+'</small><pre>'+esc(o.list||"")+'</pre></div>'}).join(""):'<p>'+t.noOrders+'</p>'}
+function renderHist(){var t=T[lang],es=lang==="es",a=histGet();$("hist").innerHTML=a.length?a.map(function(o){return '<div class="hc"><b>'+esc(new Date(o.when).toLocaleString(es?"es-US":"en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+'</b> · '+esc((o.stores||[]).join(", "))+'<br><small class="h">'+o.count+' '+t.items+' · '+esc(o.day||"")+' · '+esc(o.est||"")+'</small><details><summary style="color:var(--green);font-weight:700;margin-top:6px">'+(es?"Ver lista":"View list")+'</summary><pre>'+esc(o.list||"")+'</pre></details></div>'}).join(""):'<div style="text-align:center"><p>'+t.noOrders+'</p><button type="button" class="go" id="firstOrd">'+(es?"Hacer mi primer pedido":"Make my first order")+'</button></div>';var fo=$("firstOrd");if(fo)fo.addEventListener("click",function(){showTab("shop")})}
 
 function nz(s){s=String(s||"").toLowerCase();try{s=s.normalize("NFD").replace(/[̀-ͯ]/g,"")}catch(e){}return s}
 function sgFind(n,line){var m=String(line||"").match(/^\s*\(?(\d{1,2})\)?\s*(?:x\s+)?(.*)$/i),qty=1,txt=line||"";if(m&&m[2].trim()){qty=Math.max(1,parseInt(m[1],10)||1);txt=m[2]}
@@ -617,11 +636,12 @@ function renderLists(){
  $("lists").innerHTML=STORES.filter(function(s){return sel[s[0]]}).map(function(s,k){var n=s[0],es=lang==="es",np=(photoData[n]||[]).length,typed=String(lists[n]||"").trim();
   return '<div class="store"><header class="sh"><span class="num">'+(k+1)+'</span><h3>'+s[1]+' '+n+'</h3><small id="c-'+k+'"></small><button type="button" class="rmb" data-rm="'+esc(n)+'">✕ '+t.rmStore+'</button></header>'+
   cartHtml(n)+
-  (np?'<div class="note ok" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">📷 '+(es?'Foto de tu lista adjunta':'Your list photo is attached')+' ('+np+') <button type="button" class="lnk" data-ed="'+esc(n)+'">'+(es?'Editar':'Edit')+'</button></div>':'')+
+  (np?'<div class="note ok" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">📷 '+(es?'Foto de tu lista adjunta':'Your list photo is attached')+' ('+np+') <button type="button" class="lnk" data-ed="'+esc(n)+'">'+(es?'Editar':'Edit')+'</button> <button type="button" class="lnk" data-rp="'+esc(n)+'">'+(es?'Quitar foto':'Remove photo')+'</button></div>':'')+
   (typed?'<label class="f">'+t.listLbl+'</label><textarea data-s="'+esc(n)+'" placeholder="'+esc(t.ph)+'">'+esc(lists[n]||"")+'</textarea><div class="sg" aria-live="polite"></div>'+qaHtml(n):'')+
   '<label class="f">'+t.budLbl+'</label><input type="number" inputmode="decimal" min="0" data-b="'+esc(n)+'" placeholder="'+esc(ct(n)?ct(n).toFixed(2):"")+'" value="'+esc(buds[n]||"")+'"></div>'}).join("");
  q("#lists [data-a]").forEach(function(b){b.addEventListener("click",function(){var x=b.dataset.a.split("|");chg(b.dataset.st,+x[0],+x[1])})});
  q("#lists [data-rm]").forEach(function(b){b.addEventListener("click",function(){removeStore(b.dataset.rm)})});
+ q("#lists [data-rp]").forEach(function(b){b.addEventListener("click",function(){var n=b.dataset.rp,old=photoData[n]||[];delete photoData[n];renderLists();calc();if(window.refreshLS)window.refreshLS();toast(es_()?"Quitaste la foto de tu lista":"Photo removed",function(){photoData[n]=old;renderLists();calc();if(window.refreshLS)window.refreshLS()})})});
  q("#lists [data-ed]").forEach(function(b){b.addEventListener("click",function(){window.openList(b.dataset.ed)})});
  q("#lists textarea").forEach(function(a){a.addEventListener("input",function(){lists[a.dataset.s]=a.value;calc();sgUpdate(a)});["click","keyup","focus"].forEach(function(e){a.addEventListener(e,function(){sgUpdate(a)})});sgUpdate(a)});
  q("#lists .sg").forEach(function(bx){bx.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-sga]"):null;if(b)sgAdd(b)})});
@@ -647,7 +667,7 @@ function renderRev(o){var t=T[lang],es=lang==="es",S=t.S,e=$("rev");if(!e)return
  h+='<div class="b">'+H(es?"Tu pedido":"Your order","cart")+(it||'<div class="it">—</div>')+'</div>';
  h+='<div class="b">'+H(es?"Costo estimado":"Estimated cost")+R(t.groc,money(o.groc))+R(t.zone+" "+(o.zone||""),o.base===null?t.confirm:money(o.base))+R(t.stores+" ("+o.n+")",money(o.fee))+R(t.large+" ("+o.total+" "+t.items+")",o.xl?t.quote:money(o.large))+'<div class="tot"><span>'+t.total+'</span><span>'+o.tot+'</span></div><div class="n">'+t.estNote+'</div></div>';
  e.className="rv";e.innerHTML=h;
- q("#rev [data-rg]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.rg==="cart"){showTab("cart");return}var f=$("name");f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{f.focus()}catch(x){}},400)})})}
+ q("#rev [data-rg]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.rg==="cart"){showTab("cart");return}setStep(2);var f=$("name");f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{f.focus()}catch(x){}},400)})})}
 function calc(){
  var t=T[lang],S=t.S,names=STORES.map(function(s){return s[0]}).filter(function(n){return sel[n]&&has(n)});
  var sb=$("specBox");if(sb)sb.hidden=!names.length;
@@ -666,7 +686,7 @@ function calc(){
  '<div class="row total"><span>'+t.total+'</span><span>'+tot+'</span></div>';
  if(xl)r+='<div class="note">'+(es_()?'Tu pedido tiene '+total+' productos (más de 60). ':'Your order has '+total+' items (over 60). ')+t.xl+'</div>'; else if(base===null)r+='<div class="note">'+t.cz+'</div>';if(large)r+='<div class="note">'+(es_()?'Tu pedido tiene '+total+' productos (más de 30): se agrega el cargo de pedido grande de $15.':'Your order has '+total+' items (over 30): a $15 large-order fee is added.')+'</div>';r+='<div class="note">'+t.estNote+'</div>';
  if(n===0){r='';tot="—"}
- var cs=$("costSec"),cb=$("cbar");cs.hidden=(n===0);$("commCl").textContent=es_()?'¿A dónde lo llevamos?':'Where do we deliver?';var cc=$("commC"),co=$("comm");if(!cc.options.length){cc.innerHTML=co.innerHTML}Array.prototype.forEach.call(cc.options,function(o,i){if(co.options[i])o.textContent=co.options[i].textContent});cc.value=co.value;cb.hidden=(n===0);cb.innerHTML='<span>'+total+' '+t.items+' · '+n+' '+(es_()?(n>1?'tiendas':'tienda'):(n>1?'stores':'store'))+'</span><span>'+(svc===null?(es_()?'Total: por confirmar':'Total: to confirm'):t.total+' '+tot)+'</span>';
+ var cs=$("costSec"),cb=$("cbar");cs.hidden=(n===0);$("commCl").textContent=es_()?'¿A dónde lo llevamos?':'Where do we deliver?';var cc=$("commC"),co=$("comm");if(!cc.options.length){cc.innerHTML=co.innerHTML}Array.prototype.forEach.call(cc.options,function(o,i){if(co.options[i])o.textContent=co.options[i].textContent});cc.value=co.value;var cshow=$("commShow");if(co.value){cshow.innerHTML='<div class="note okn">📍 '+(es_()?"Entrega en ":"Delivery to ")+"<b>"+esc(co.options[co.selectedIndex].textContent)+'</b> · <button type="button" class="lnk" onclick="showTab(\'cart\')">'+(es_()?"cambiar":"change")+"</button></div>"}else{cshow.innerHTML='<div class="note">'+(es_()?"Elige tu comunidad en el carrito para ver el costo de entrega.":"Choose your community in the cart to see the delivery cost.")+' <button type="button" class="lnk" onclick="showTab(\'cart\')">'+(es_()?"Ir al carrito":"Go to cart")+"</button></div>"}cb.hidden=(n===0);cb.innerHTML='<span>'+total+' '+t.items+' · '+n+' '+(es_()?(n>1?'tiendas':'tienda'):(n>1?'stores':'store'))+'</span><span>'+(svc===null?(es_()?'Total: por confirmar':'Total: to confirm'):t.total+' '+tot)+'</span>';
  curTot=tot;$("out").innerHTML=r;var bd=$("badge"),all=0;names.forEach(function(nm){all+=count(lists[nm])+cq(nm)+((photoData[nm]||[]).length?1:0)});bd.textContent=all;bd.hidden=!all;
  var L=["REDWOOD SHOPPER","",S.n+": "+($("name").value||"-"),S.p+": "+($("phone").value||"-"),S.a+": "+($("addr").value||"-"),S.c+": "+commName+(zone?" (Zone "+zone+")":""),S.d+": "+label(checked("day")),S.pay+": "+label(checked("pay")),
   $("auth").checked?S.auth:S.noauth,S.ref+": "+label(checked("ref"))];
@@ -680,7 +700,8 @@ function calc(){
  updateEta();saveProfile();showRepeat();
 }
 function es_(){return lang==="es"}
-$("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";text();renderNews();renderTiles();renderCats();renderLists();renderHist();calc()});
+$("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";setTimeout(function(){setStep(oStep)},0);text();renderNews();renderTiles();renderCats();renderLists();renderHist();calc()});
+q("[data-next]").forEach(function(b){b.addEventListener("click",function(){nextStep(+b.dataset.next)})});q("[data-back]").forEach(function(b){b.addEventListener("click",function(){setStep(+b.dataset.back)})});setStep(1);
 $("commC").addEventListener("change",function(){$("comm").value=this.value;calc()});["comm","vol","name","phone","addr","inst","spec","auth"].forEach(function(i){$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
 q('input[type="radio"]').forEach(function(r){r.addEventListener("change",calc)});
 $("copy").addEventListener("click",function(){var b=$("copy"),x=$("sum").value;
