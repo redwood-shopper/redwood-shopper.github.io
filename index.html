@@ -511,6 +511,21 @@ function thumbs(n){var t=T[lang];return (photoData[n]||[]).map(function(d,i){ret
 var reads={};
 function rkey(d){return d.length+":"+d.slice(-48)}
 function didv(){var v=null;try{v=localStorage.getItem("rs_did")}catch(e){}if(!v){v="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("rs_did",v)}catch(e){}}return v}
+var RDAL={"bubbly water":"sparkling water","seltzer":"sparkling water","bullion":"bouillon","mayo":"mayonnaise","coke":"coca cola","crutons":"croutons","brussel":"brussels","chips":"potato chips","papel de bano":"toilet paper","leche":"milk","huevos":"eggs","pan":"bread","queso":"cheese","arroz":"rice","frijoles":"beans","pollo":"chicken","carne molida":"ground beef","platano":"banana","platanos":"bananas","manzanas":"apples","cafe":"coffee","azucar":"sugar","harina":"flour","aceite de oliva":"olive oil","mantequilla":"butter","jabon":"soap","jabon de platos":"dish soap","pasta dental":"toothpaste","desodorante":"deodorant"};
+var RDBABY=/baby|bebe|toddler|infant|diaper|panal|formula|wipes|toallitas|teether/,RDCARE=/soap|jabon|shampoo|toothpaste|pasta dental|deodorant|desodorante|lotion|crema|vitamin|medic|pain|bandage|tampon|razor|cepillo|brush|floss|conditioner|cough|aspirin|ibuprofen|allergy/;
+function rdFind(n,line){var m=String(line||"").match(/^\s*\(?(\d{1,2})\)?\s*(?:x\s+)?(.*)$/i),txt=line||"";if(m&&m[2].trim())txt=m[2];
+ var low=nz(txt).replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();if(RDAL[low])low=RDAL[low];else low=low.split(" ").map(function(w){return RDAL[w]||w}).join(" ");
+ var tk=low.split(" ").filter(Boolean).map(function(w){return w.length>3?w.replace(/(es|s)$/,""):w});if(!tk.length||low.replace(/[^a-z0-9]/g,"").length<2)return [];
+ var wantBaby=RDBABY.test(low),wantCare=RDCARE.test(low),out=[];
+ CAT.forEach(function(it,i){if(it[0]!==n)return;var best=-99;
+  [it[3],it[2]].forEach(function(nm){var ws=nz(nm).split(/[^a-z0-9]+/).filter(Boolean),sc=0,pos=0,ok=true;
+   for(var k=0;k<tk.length;k++){var w=tk[k],hit=0,at=-1;for(var j=0;j<ws.length;j++){var x=ws[j];if(x===w||x===w+"s"||x===w+"es"){hit=3;at=j;break}if(x.indexOf(w)===0&&x.length<=w.length+3&&!hit){hit=2;at=j}}
+    if(hit<2){ok=false;break}sc+=hit;if(k===0)pos=at}
+   if(!ok)return;sc-=Math.min(pos,8)*.35;sc-=Math.min(ws.length,14)/10;if(sc>best)best=sc});
+  if(best===-99)return;var sc=best;
+  if(!wantBaby&&it[1]==="Baby & Family")sc-=6;if(!wantCare&&it[1]==="Health & Personal Care")sc-=5;
+  var fo=fotoOf(n,it);if(fo&&okFile(fo.f))sc+=.5;if(sc<tk.length*2-1.5)return;out.push([i,sc])});
+ out.sort(function(a,b){return b[1]-a[1]});var seen={},rows=[];out.forEach(function(o){var it=CAT[o[0]],k=nz(it[2])+"|"+(it[4]||"");if(seen[k]||rows.length>=4)return;seen[k]=1;rows.push(o[0])});return rows}
 function rdQty(l){var q=l.qty;if(q==null||!isFinite(q)||q<1)return 1;if(/^(lb|lbs|oz|gal|qt|pt|kg|g|l|ml|fl oz|pound|pounds|ounce|ounces|gallon|gallons)$/i.test(String(l.unit||"").trim()))return 1;return Math.min(20,Math.round(q))}
 function readFoto(n,d){var k=rkey(d);if(reads[k])return;reads[k]={s:"load",store:n};renderLists();
  var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},45000);
@@ -530,7 +545,7 @@ function rdHtml(n){var t=T[lang],h="";
    if(l.choice==="cart"){var it=CAT[l.pick];h+='<div class="rdok">✓ '+esc(t.rdAdded)+': '+esc(dispName(lang==="es"?it[2]:it[3]))+' · '+money(it[6])+(l.pq>1?' × '+l.pq:'')+' <button type="button" class="lnk" style="margin:0;min-height:36px" data-rd="undo"'+a+'>'+esc(t.rdChg)+'</button></div>'}
    else if(l.choice==="text"){h+='<div class="rdok">✓ '+esc(t.rdTxtOk)+' <button type="button" class="lnk" style="margin:0;min-height:36px" data-rd="undo"'+a+'>'+esc(t.rdChg)+'</button></div>'}
    else if(l.choice==="skip"){h+='<div class="rdok" style="background:transparent;color:var(--mute)">✕ '+esc(t.rdSkOk)+' <button type="button" class="lnk" style="margin:0;min-height:36px" data-rd="undo"'+a+'>'+esc(t.rdChg)+'</button></div>'}
-   else{var sg=sgFind(n,l.item||l.original),rows=sg.rows||[];
+   else{var rows=rdFind(n,l.item||l.original);
     if(rows.length){rows.slice(0,4).forEach(function(i){var it=CAT[i],fo=fotoOf(n,it),hasF=fo&&okFile(fo.f),sz=(lang==="es"?it[4]:it[5])||"";h+='<div class="rdo">'+(hasF?'<img alt="" src="'+esc((FOTOS[n]||{}).__d+fo.f)+'">':'')+'<span>'+esc(dispName(lang==="es"?it[2]:it[3]))+'<small>'+money(it[6])+(sz?' · '+esc(sz):'')+(q>1?' · ×'+q:'')+'</small></span><button type="button" data-rd="add" data-ri="'+i+'"'+a+'>'+esc(t.rdAdd)+'</button></div>'})}
     else h+='<div class="rdsub" style="margin-top:6px">'+esc(t.rdNone)+'</div>';
     h+='<div class="rdb"><button type="button" data-rd="text"'+a+'>'+esc(t.rdText)+'</button><button type="button" data-rd="skip"'+a+'>✕ '+esc(t.rdSkip)+'</button></div>'}
@@ -544,6 +559,8 @@ function rdAct(b){var r=reads[b.dataset.rk];if(!r||!r.lines)return;var l=r.lines
 function rdConf(names){var out=[],pn=0,ok=true;names.forEach(function(nm){(photoData[nm]||[]).forEach(function(d){pn++;var r=reads[rkey(d)];if(!r||r.s!=="ok"){ok=false;return}
  r.lines.forEach(function(l){var ch=l.choice||"pending",it=null;if(ch==="cart"){if(((cart[nm]||{})[l.pick]||0)>0)it=CAT[l.pick];else ch="pending"}
   out.push({p:pn,store:nm,original:l.original,item:l.item,qty:l.qty,unit:l.unit,status:l.status,choice:ch,pick:it?(it[2]+" x"+l.pq):"",note:l.note})})})});return ok?out:[]}
+function rdNote(c){if(!c||!c.length)return"";var a=[],b=[],d=[],x=[];c.forEach(function(l){var n=l.item||l.original;if(l.choice==="cart")a.push(n+" -> "+l.pick);else if(l.choice==="text")b.push(n);else if(l.choice==="skip")x.push(n);else d.push(n)});
+ var r=[];if(a.length)r.push("ALREADY IN CART, do NOT buy from photo: "+a.join("; "));if(b.length)r.push("Buy as written in photo: "+b.join("; "));if(d.length)r.push("Customer did not review, check photo: "+d.join("; "));if(x.length)r.push("Customer removed: "+x.join("; "));return r.length?" | PHOTO LIST: "+r.join(" / "):""}
 function rdLoading(){return Object.keys(reads).some(function(k){return reads[k].s==="load"})}
 function setMsg(m,k){var e=$("msg");e.textContent=m||"";e.className="msg"+(m&&k?" "+k:"")}
 function shrink(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);var qv=.72,d=c.toDataURL("image/jpeg",qv);while(d.length>1800000&&qv>.35){qv-=.1;d=c.toDataURL("image/jpeg",qv)}URL.revokeObjectURL(u);res(d)};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
@@ -561,7 +578,7 @@ function payload(){
   blocks.push(b)});
  var photos=[];names.forEach(function(nm){(photoData[nm]||[]).forEach(function(d){photos.push({data:d,store:nm})})});var conf=rdConf(names);
  var ref=checked("ref"),pay=checked("pay"),day=checked("day");
- return {name:$("name").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),address:$("addr").value.trim(),community:cv==="x"?"Other":parts[0],day:day?day.value:"Tuesday",stores:names,budget:Math.round(groc*100)/100,payment:pay?pay.value:"",authorize:$("auth").checked,addon:$("addon").checked,refund:ref?({r1:"original payment",r2:"credit",r3:"in cash",r4:"contact me"})[ref.value]:"",list:blocks.join("\n\n"),special:($("spec").value.trim()+(checked("subp")?(($("spec").value.trim()?" | ":"")+"If missing: "+checked("subp").value):"")),instructions:($("inst").value.trim()+(checked("cpref")?(($("inst").value.trim()?" | ":"")+"Contact by: "+checked("cpref").value):"")),count:total,size:["Normal","Large","Extra Large"][vol],consent:$("consent").checked,photos:photos,confirmed:conf,website:$("website").value,_hasList:hasList,_needPhoto:needPhoto,_cv:cv}}
+ return {name:$("name").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),address:$("addr").value.trim(),community:cv==="x"?"Other":parts[0],day:day?day.value:"Tuesday",stores:names,budget:Math.round(groc*100)/100,payment:pay?pay.value:"",authorize:$("auth").checked,addon:$("addon").checked,refund:ref?({r1:"original payment",r2:"credit",r3:"in cash",r4:"contact me"})[ref.value]:"",list:blocks.join("\n\n"),special:($("spec").value.trim()+(checked("subp")?(($("spec").value.trim()?" | ":"")+"If missing: "+checked("subp").value):"")+rdNote(conf)),instructions:($("inst").value.trim()+(checked("cpref")?(($("inst").value.trim()?" | ":"")+"Contact by: "+checked("cpref").value):"")),count:total,size:["Normal","Large","Extra Large"][vol],consent:$("consent").checked,photos:photos,confirmed:conf,website:$("website").value,_hasList:hasList,_needPhoto:needPhoto,_cv:cv}}
 function check(p){var t=T[lang];
  if(!p.stores.length)return t.none;
  if(!p.name||!p.phone||!p.address||!p._cv)return t.needInfo;
